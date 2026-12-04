@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Contact and Book | Shruti ENT Hospital, Surat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="contact">
+
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a> / Contact</div>
+    <h1>Visit or book a time</h1>
+    <p class="lead" style="margin-top:1rem">Call, WhatsApp or send the form. We reply within working hours.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap grid-2" style="align-items:start">
+    <div class="reveal">
+      <ul class="info-list">
+        <li><span class="icon" data-icon="pin"></span><div><b>Address</b>Opp. T &amp; TV Sarvajanik School, Nanpura Road, Athwa Gate, Surat 395002</div></li>
+        <li><span class="icon" data-icon="phone"></span><div><b>Phone</b><a href="tel:+919099925953">+91 90999 25953</a><br><a href="tel:+919099925954">+91 90999 25954</a></div></li>
+        <!-- CONFIRM: WhatsApp number (old site has none) -->
+        <li><span class="icon" data-icon="wa"></span><div><b>WhatsApp</b><a data-wa target="_blank" rel="noopener">+91 90999 25953</a></div></li>
+        <li><span class="icon" data-icon="mail"></span><div><b>Email</b><a href="mailto:info@shrutienthospital.co.in">info@shrutienthospital.co.in</a></div></li>
+        <!-- CONFIRM: hours from Practo and Drlogy listings -->
+        <li><span class="icon" data-icon="clock"></span><div><b>Hospital hours</b>Monday to Saturday: 9:00 AM to 9:00 PM<br>Sunday: closed</div></li>
+      </ul>
+      <div class="map">
+        <iframe loading="lazy" title="Map" src="https://www.google.com/maps?q=Shruti+ENT+Hospital+Nanpura+Road+Athwa+Gate+Surat&output=embed"></iframe>
+      </div>
+    </div>
+    <div class="card reveal" id="book">
+      <h2 style="font-size:1.8rem">Book an appointment</h2>
+      <p class="lead" style="font-size:1rem">Tell us a little and we will call you back to confirm.</p>
+      <form id="bookForm">
+        <div class="row">
+          <div><label for="n">Your name</label><input id="n" required></div>
+          <div><label for="p">Phone number</label><input id="p" type="tel" required></div>
+        </div>
+        <label for="t">Reason for visit</label>
+        <select id="t">
+          <option>Ear problem or hearing loss</option><option>Cochlear implant</option><option>Newborn hearing screening</option>
+          <option>Vertigo or dizziness</option><option>Snoring or sleep</option><option>Nose or sinus</option><option>Throat or voice</option><option>Other</option>
+        </select>
+        <div class="row">
+          <div><label for="d">Preferred day</label><input id="d" type="date"></div>
+          <div><label for="s">Preferred time</label><select id="s"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+        </div>
+        <label for="m">Message (optional)</label>
+        <textarea id="m" rows="3"></textarea>
+        <button class="btn btn-primary" style="margin-top:1.2rem;width:100%;justify-content:center" type="submit">Request appointment</button>
+        <div class="form-ok" id="formOk">Thank you! This is a preview, so the form is not connected yet. On the live site the hospital will get your request.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
