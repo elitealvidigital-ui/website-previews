@@ -126,6 +126,10 @@ document.addEventListener('DOMContentLoaded', () => {
     el.href = `https://wa.me/${CLINIC.wa}?text=${encodeURIComponent('Hello, I would like to book an appointment.')}`;
   });
 
+  // Floating buttons appear after the hero so they never cover the main buttons on phones.
+  const onScroll = () => document.body.classList.toggle('scrolled', window.scrollY > 380);
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
   const burger = document.getElementById('burger');
   const menu = document.getElementById('menu');
   burger.addEventListener('click', () => menu.classList.toggle('open'));

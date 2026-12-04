@@ -90,7 +90,7 @@ section{padding:88px 0}
 .hero-copy{max-width:600px;color:var(--hero-ink)}
 .hero-copy .lead,.hero-badges{color:var(--hero-muted)!important}
 .hero h1 .word{display:inline-block;opacity:0;transform:translateY(18px);animation:rise .7s forwards}
-.hero h1 em{font-style:italic;color:var(--hero-em)}
+.hero h1 em{font-style:italic;color:var(--hero-em);padding-right:.12em}
 .hero p{margin:1.3rem 0 2rem}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
 .hero-badges{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:2.2rem;color:var(--muted);font-size:.92rem}

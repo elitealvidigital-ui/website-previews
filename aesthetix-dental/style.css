@@ -210,3 +210,4 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal)}
   *{animation:none!important;transition:none!important}
   .reveal,.hero h1 .word{opacity:1;transform:none}
 }
+@media (max-width:900px){.float{opacity:0;pointer-events:none;transition:opacity .3s}.scrolled .float{opacity:1;pointer-events:auto}}
