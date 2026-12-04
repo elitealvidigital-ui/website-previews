@@ -18,10 +18,10 @@
   --btn-shadow:rgba(31,95,191,.28);
   --header-bg:rgba(255,255,255,.92);
   --menu-bg:#ffffff;
+  --hero-bg-m:var(--page);
   --hero-ink:#0f1f3a;
   --hero-muted:#4a5a78;
   --hero-em:#1f5fbf;
-  --hero-img:url('https://d8j0ntlcm91z4.cloudfront.net/user_3M1AtavHFuyTJgXGoJ0iN1oL7C2/hf_20261204_193638_d8312983-e437-4dd7-8303-15029d5888d0.png');
   --hero-overlay:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.9) 42%,rgba(255,255,255,.25) 75%,rgba(255,255,255,0) 100%);
   --hero-overlay-m:linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.94) 60%,rgba(255,255,255,.97) 100%);
   --radius:16px;
@@ -84,7 +84,7 @@ section{padding:88px 0}
 
 /* hero */
 .hero{position:relative;min-height:calc(100vh - 76px);display:flex;align-items:center;overflow:hidden;padding:60px 0}
-.hero-bg{position:absolute;inset:0;background:var(--hero-img) center/cover no-repeat;animation:slowzoom 18s ease-out forwards}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center;animation:slowzoom 18s ease-out forwards}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:var(--hero-overlay)}
 .hero .wrap{position:relative;z-index:2}
 .hero-copy{max-width:600px;color:var(--hero-ink)}
@@ -97,7 +97,16 @@ section{padding:88px 0}
 .hero-badges span{display:flex;align-items:center;gap:.45rem}
 .hero-badges svg{width:18px;height:18px;color:var(--hero-em)}
 @media (max-width:860px){
-  .hero::before{background:var(--hero-overlay-m)}
+  .hero{display:block;min-height:0;padding:0;background:var(--hero-bg-m)}
+  .hero::before{display:none}
+  .hero-img{position:relative;inset:auto;display:block;height:62vw;max-height:420px;object-position:72% center;animation:none}
+  .hero .wrap{padding:28px 0 40px}
+  .hero h1{font-size:clamp(2rem,8.6vw,2.8rem)}
+  .hero p{margin:1rem 0 1.5rem}
+  .hero-actions .btn{flex:1 1 100%;justify-content:center;min-height:48px}
+  .hero-badges{gap:.6rem 1rem;margin-top:1.4rem}
+  section{padding:56px 0}
+  .photo{aspect-ratio:4/3}
 }
 @keyframes slowzoom{from{transform:scale(1.12)}to{transform:scale(1)}}
 @keyframes rise{to{opacity:1;transform:none}}
