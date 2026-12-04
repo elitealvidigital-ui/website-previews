@@ -239,3 +239,4 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal)}
 .faq summary::after{content:"+";color:var(--teal);font-weight:700}
 .faq details[open] summary::after{content:"-"}
 .faq p{color:var(--muted);margin-top:.6rem}
+@media (max-width:860px){.float{opacity:0;pointer-events:none;transition:opacity .3s}.scrolled .float{opacity:1;pointer-events:auto}}

@@ -152,6 +152,10 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = ICON[el.dataset.icon] || ''; });
   document.querySelectorAll('[data-wa]').forEach(el => { el.href = waLink(); });
 
+  // Floating buttons appear after the hero so they never cover the main buttons on phones.
+  const onScroll = () => document.body.classList.toggle('scrolled', window.scrollY > 380);
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
   const burger = document.getElementById('burger');
   const menu = document.getElementById('menu');
   burger.addEventListener('click', () => menu.classList.toggle('open'));
