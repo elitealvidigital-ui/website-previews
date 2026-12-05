@@ -24,21 +24,32 @@ looks premium, and is obviously *their* business, so they reply.
 - No horizontal scroll at any width (overflowX must be 0 at 390 px and 1440 px).
 - Section padding: about 56 px on mobile, 88 px on desktop.
 
-## 2. Speed (target: first screen visible in under 2 seconds on 4G)
+## 2. Speed and images (target: first screen visible in under 2 seconds on 4G)
+
+RULE: Higgsfield is never used anywhere in this process (no Higgsfield image generation,
+sandbox, upload or hosting). Every image comes from the free method below.
 
 - Total page weight under 1 MB. Each image under 150 KB (hero under 200 KB).
-- Never hot-link the raw 2K PNGs that the image generator returns. Always optimise:
-  1. Generate with Higgsfield (gpt_image_2_6, quality medium, resolution 2k).
-  2. In the Higgsfield sandbox (sandbox_exec, it has internet, Python Pillow and ImageMagick),
-     download each result and convert to WebP, quality about 72:
-     hero at 1600 px and 800 px wide; other photos at 900 px wide (portrait at 800 px).
-  3. Upload the WebP files with media_upload (run the PUT curl inside the same sandbox, with
-     headers `Content-Type: image/webp` and `If-None-Match: *`), then media_confirm.
-  4. Use the returned `https://d2ol7oe51mr4n9.cloudfront.net/...webp` URLs in the HTML.
+- Image source, in this order of preference:
+  1. The business's OWN photos (from its old website, Google Business listing or social page).
+     Real clinic/shop/team photos convert best and are always honest.
+  2. If own photos are missing or too low quality: free stock from Unsplash (unsplash.com/license:
+     free, commercial use allowed, no attribution required) or Pexels (same terms).
+     Find photos with WebFetch on `https://unsplash.com/s/photos/<niche-keywords>` and take
+     `images.unsplash.com/photo-...` URLs only. Never use `plus.unsplash.com` (Unsplash+ is paid).
+     Prefer Indian-looking people/settings where possible (search "indian dentist", "indian gym").
+  3. No photo fits: use a clean CSS gradient / pattern section instead of a wrong image.
+- Optimise every image through a free image CDN, never the raw file:
+  - Unsplash photo: `https://images.unsplash.com/photo-<id>?w=1600&q=70&fm=webp&fit=crop&auto=format`
+    (use w=800 for the small hero version, w=900 for other photos, add `&h=` + `&crop=faces` for portraits).
+  - Any other image (own site, Pexels, Google listing): wrap it in the free wsrv.nl proxy:
+    `https://wsrv.nl/?url=<url-encoded image url>&w=1600&output=webp&q=72`
+    (w=800 / w=900 the same way; add `&h=900&fit=cover` to crop). wsrv.nl is free,
+    Cloudflare-cached and converts to WebP on the fly.
 - Hero image is a real `<img>` (not a CSS background) with
-  `srcset="<800w> 800w, <1600w> 1600w" sizes="100vw" width height fetchpriority="high"`,
-  plus `<link rel="preload" as="image" imagesrcset=... imagesizes="100vw">` and
-  `<link rel="preconnect" href="https://d2ol7oe51mr4n9.cloudfront.net">` in the head.
+  `srcset="<w=800 url> 800w, <w=1600 url> 1600w" sizes="100vw" width height fetchpriority="high"`,
+  plus `<link rel="preload" as="image" imagesrcset=... imagesizes="100vw">` and a
+  `<link rel="preconnect">` to the image host used (images.unsplash.com or wsrv.nl) in the head.
 - Every other image: `loading="lazy" decoding="async"` with width and height set (no layout jump).
 - Fonts: at most 2 Google Font families, `display=swap`. No icon fonts; use inline SVG.
 - No heavy libraries. Plain HTML, one CSS file, one small JS file.
@@ -61,7 +72,7 @@ looks premium, and is obviously *their* business, so they reply.
   comes from the business's own site or listing. Invent nothing a customer would rely on.
 - Unverified reviews, ratings and numbers are visibly labelled "Sample" and wrapped in
   `<!-- SAMPLE -->`. Unconfirmed facts get `<!-- CONFIRM -->`.
-- AI people are never labelled as a named doctor or owner. Named people get initials avatars
+- Stock-photo people are never labelled as a named doctor, owner or real customer. Named people get initials avatars
   until real photos are provided.
 - Footer line on every page: "Website preview concept. Not the official website yet."
 - Every page has `<meta name="robots" content="noindex, nofollow">`.
@@ -77,14 +88,15 @@ looks premium, and is obviously *their* business, so they reply.
 
 ## 6. Quality check before publishing (must pass, every preview)
 
-1. Serve locally and run the rebuilder's `scripts/shoot.py` (or, if the shell cannot reach the
-   web, use Playwright in the Higgsfield sandbox against the live GitHub Pages URL):
+1. Serve locally and run the rebuilder's `scripts/shoot.py` with local Playwright (if the shell
+   cannot load the external images, also WebFetch the live GitHub Pages URL after pushing):
    overflowX = 0 at 390 px and 1440 px, no console errors except blocked third-party fonts.
 2. Look at the mobile (390 px) and desktop (1440 px) screenshots of the home page yourself:
    the hero photo is visible on both, the headline is readable, the buttons are obvious,
    nothing overlaps.
-3. Confirm all images are the optimised `d2ol7oe51mr4n9.cloudfront.net/...webp` files and the
-   home page weighs under 1 MB.
+3. Confirm every image URL is optimised (Unsplash with `w=` + `fm=webp`, or a `wsrv.nl` URL
+   with `output=webp`), no `plus.unsplash.com` and no Higgsfield/cloudfront URL anywhere,
+   and the home page weighs under 1 MB.
 4. Read every page once for wrong facts, typos, leftover template text, or another business's name.
 5. Record the result in tracker.csv notes (e.g. "QA ok 2026-12-05").
 
