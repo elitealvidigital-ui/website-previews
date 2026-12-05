@@ -85,6 +85,10 @@ sandbox, upload or hosting). Every image comes from the free method below.
 - Click-to-call, WhatsApp (wa.me link with a prefilled message), Google Maps embed on contact,
   a booking/enquiry form that shows a polite "preview, not connected yet" message on submit.
 - Title and meta description with business name + area + city.
+- Link preview card on index.html (so WhatsApp / Gmail / SMS show a rich card with photo when the
+  link is shared): og:type, og:title, og:description, og:url (the preview URL) and og:image
+  (hero photo as a 1200x630 JPG, e.g. Unsplash `?fm=jpg&fit=crop&w=1200&h=630&q=70`),
+  plus `<meta name="twitter:card" content="summary_large_image">`.
 
 ## 6. Quality check before publishing (must pass, every preview)
 
